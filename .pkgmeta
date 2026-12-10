@@ -1,0 +1,11 @@
+package-as: ThankOMatic
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+ignore:
+  - .github
+  - .gitignore
+  - .gitattributes
+  - docs

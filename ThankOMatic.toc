@@ -1,0 +1,10 @@
+## Interface: 16001
+## Title: |cffffbe28T|cffdfc53eh|cffbecb53a|cff9ed269n|cff7dd97fk|cff5ddf94-|cff3ce6aao|cff3ed9b8-|cff3fcbc6M|cff41bed5a|cff43b1e3t|cff44a3f1i|cff4696ffc|r
+## Notes: |cff999999A marvel of gnomish engineering!|r|n|n|cffffffffAutomatically says thank you when someone buffs you.|r|n|n|TInterface\Icons\INV_Misc_Gear_01:12|t 50 random thank-you emotes|n|TInterface\Icons\INV_Misc_Gear_01:12|t Ignores heals, auras and shouts|n|TInterface\Icons\INV_Misc_Gear_01:12|t Never spams the same player|n|TInterface\Icons\INV_Misc_Gear_01:12|t Thanks passersby too, no target or nameplates needed|n|n|cffffbe28/tb|r to flip the master switch|n|cffffbe28/tb text|r to switch between custom lines and plain /thank|n|cffffbe28/tb minimap|r to pack away the minimap gizmo|n|cffffbe28Click|r the minimap gizmo to turn on or off
+## Author: WickedHanschen
+## Version: @project-version@
+## IconTexture: Interface\Icons\Trade_Engineering
+## Category: Chat & Communication
+## SavedVariables: ThankOMaticDB
+
+ThankOMatic.lua

@@ -1,0 +1,47 @@
+name: Bug report
+description: Something isn't working as expected
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: flavor
+    attributes:
+      label: Game version
+      options:
+        - WoW Forever
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Thank-o-Matic version
+      placeholder: "e.g. 3.0.0 (shown in the AddOns list)"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      description: Shown in the minimap button tooltip.
+      options:
+        - Custom lines
+        - /thank only
+        - Not sure
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Which buff was cast on you (and by which class), what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Lua error (if any)
+      description: Paste the text from the error popup or BugSack.
+      render: text
+  - type: textarea
+    id: other
+    attributes:
+      label: Other addons
+      description: Any chat, emote or buff addons that might interact?
