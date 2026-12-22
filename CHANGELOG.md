@@ -3,6 +3,12 @@
 All notable changes to **Thank-o-Matic** are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [3.0.1] - Unreleased
+
+### Fixed
+- An error while reading one buff no longer prevents other buffs in the same update from being processed.
+- The addon now checks for protected caster names and identifiers before comparing them, so it can safely skip unreadable values.
+
 ## [3.0.0] - 2026-12-10
 
 First public release on GitHub and CurseForge.
