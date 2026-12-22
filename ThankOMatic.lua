@@ -176,8 +176,9 @@ WorldFrame:HookScript("OnMouseDown", SendNextFromQueue)
 local function NameFromGUID(guid)
     local name
     if UnitNameFromGUID then pcall(function() name = UnitNameFromGUID(guid) end) end
+    if not Readable(name) then return nil end
     if not name and GetPlayerInfoByGUID then pcall(function() name = select(6, GetPlayerInfoByGUID(guid)) end) end
-    if type(name) ~= "string" or name == "" or not Readable(name) then return nil end
+    if not Readable(name) or type(name) ~= "string" or name == "" then return nil end
     return (name:match("^([^%-]+)")) -- the plain name, without realm
 end
 
@@ -200,6 +201,7 @@ local function HandleAura(aura)
     if C_UnitAuras and C_UnitAuras.GetAuraCasterGUID and id then
         pcall(function() guid = C_UnitAuras.GetAuraCasterGUID("player", id) end)
     end
+    if not Readable(guid) then return end
     if not guid and type(aura.sourceUnit) == "string" and Readable(aura.sourceUnit) then
         guid = UnitGUID(aura.sourceUnit)
     end
@@ -222,7 +224,7 @@ local function OnPlayerAura(updateInfo)
 
     if type(updateInfo.addedAuras) == "table" and Readable(updateInfo.addedAuras) then
         for _, aura in ipairs(updateInfo.addedAuras) do
-            HandleAura(aura)
+            pcall(HandleAura, aura)
         end
     end
     -- rebuffs (same buff cast again) show up as updated auras
@@ -230,7 +232,7 @@ local function OnPlayerAura(updateInfo)
     if type(updated) == "table" and Readable(updated) and C_UnitAuras and C_UnitAuras.GetAuraDataByAuraInstanceID then
         for _, id in ipairs(updated) do
             local ok, aura = pcall(C_UnitAuras.GetAuraDataByAuraInstanceID, "player", id)
-            if ok and Readable(aura) then HandleAura(aura) end
+            if ok and Readable(aura) then pcall(HandleAura, aura) end
         end
     end
 end
