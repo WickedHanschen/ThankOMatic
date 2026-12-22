@@ -3,7 +3,7 @@
 All notable changes to **Thank-o-Matic** are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [3.0.1] - Unreleased
+## [3.0.1] - 2026-12-22
 
 ### Fixed
 - An error while reading one buff no longer prevents other buffs in the same update from being processed.
